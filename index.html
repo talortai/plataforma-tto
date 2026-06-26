@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b4f75" />
+    <meta name="description" content="Acompañamiento privado para tratamientos de salud" />
+    <title>Mi acompañamiento</title>
+    <link rel="preconnect" href="https://player.vimeo.com" />
+    <link rel="stylesheet" href="styles.css?v=8" />
+    <link rel="stylesheet" href="equipo.css?v=4" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
+    <div class="prototype-banner" role="note">
+      Prototipo de diseño · contenido pendiente de aprobación clínica
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Fundación Unimédicos, inicio">
+        <img src="assets/logo-fundacion-unimedicos.png" alt="Fundación Unimédicos, siempre contigo" />
+      </a>
+      <div class="header-actions">
+        <a id="staff-panel-link" class="button button-quiet prototype-only" href="#equipo" hidden>Panel del equipo</a>
+        <a id="patient-view-link" class="button button-quiet" href="#usuaria" hidden>Vista de la usuaria</a>
+        <button id="staff-logout" class="button button-quiet" type="button" hidden>Cerrar sesión</button>
+        <button id="privacy-toggle" class="button button-quiet" type="button" hidden>
+          Discreto
+        </button>
+        <button id="quick-exit" class="button button-quiet" type="button">
+          Salir rápido
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section id="activation-view" class="activation-shell" aria-labelledby="activation-title">
+        <div class="activation-copy">
+          <p class="eyebrow">Acompañamiento durante tu tratamiento</p>
+          <h1 id="activation-title">Aquí encontrarás lo que necesitas, justo cuando lo necesitas.</h1>
+          <p class="lead">
+            Si eres usuaria, escribe el número de cédula registrado por el equipo. Si haces parte del
+            equipo institucional, escribe tu usuario administrador para entrar a tu zona de gestión.
+          </p>
+          <ul class="trust-list" aria-label="Características del servicio">
+            <li>Información organizada paso a paso</li>
+            <li>Acceso directo a la línea institucional</li>
+            <li>Diseñada para funcionar bien desde el celular</li>
+          </ul>
+        </div>
+
+        <form id="activation-form" class="activation-card" novalidate>
+          <div class="lock-icon" aria-hidden="true">●</div>
+          <h2>Ingresa a la plataforma</h2>
+          <div id="invitation-status" class="invitation-status" role="status">
+            <strong>Un solo ingreso</strong>
+            <span>Usuarias: cédula registrada. Equipo: usuario institucional.</span>
+          </div>
+          <label for="access-code">Cédula o usuario institucional</label>
+          <input
+            id="access-code"
+            name="accessCode"
+            type="text"
+            inputmode="text"
+            autocomplete="username"
+            maxlength="40"
+            placeholder="Cédula o usuario"
+            aria-describedby="code-help code-error"
+          />
+          <p id="code-help" class="field-help">La cédula debe coincidir con el acceso creado por el equipo.</p>
+          <div id="admin-password-group" class="admin-password-group" hidden>
+            <label for="admin-access-key">Clave del equipo</label>
+            <input id="admin-access-key" type="password" autocomplete="current-password" placeholder="Clave institucional" aria-describedby="admin-key-help code-error" />
+            <p id="admin-key-help" class="field-help">Para este prototipo utiliza EQUIPO-DEMO.</p>
+          </div>
+          <p id="code-error" class="field-error" role="alert"></p>
+          <button class="button button-primary button-wide" type="submit">Continuar</button>
+
+          <details class="demo-codes">
+            <summary>Invitaciones ficticias para probar</summary>
+            <p><a class="text-button demo-invite" href="?invite=demo-med-semana">Abrir invitación</a> · Medicamentos · cédula 1000000001</p>
+            <p><a class="text-button demo-invite" href="?invite=demo-asp-semana">Abrir invitación</a> · IVE instrumentada · cédula 1000000002</p>
+            <p>Equipo · usuario <strong>admin</strong> · clave <strong>EQUIPO-DEMO</strong></p>
+          </details>
+        </form>
+      </section>
+
+      <section id="portal-view" class="portal-shell" hidden>
+        <aside class="portal-sidebar" aria-label="Navegación principal">
+          <div class="route-identity">
+            <p class="eyebrow">Tu acompañamiento</p>
+            <p id="route-name" class="route-name"></p>
+            <p id="route-stage" class="route-stage"></p>
+          </div>
+
+          <nav class="primary-nav">
+            <button class="nav-item is-active" type="button" data-view="now" aria-current="page">
+              <span aria-hidden="true">⌂</span><span>Ahora</span>
+            </button>
+            <button class="nav-item" type="button" data-view="plan">
+              <span aria-hidden="true">✓</span><span>Mi tratamiento</span>
+            </button>
+            <button class="nav-item" type="button" data-view="expect">
+              <span aria-hidden="true">○</span><span>Qué esperar</span>
+            </button>
+            <button class="nav-item" type="button" data-view="library">
+              <span aria-hidden="true">≡</span><span>Información completa</span>
+            </button>
+            <button class="nav-item" type="button" data-view="faq">
+              <span aria-hidden="true">i</span><span>Preguntas frecuentes</span>
+            </button>
+            <button class="nav-item" type="button" data-view="help">
+              <span aria-hidden="true">☎</span><span>Contacto y soporte</span>
+            </button>
+          </nav>
+
+          <div class="sidebar-support">
+            <p>¿Necesitas hablar con alguien?</p>
+            <a class="button button-whatsapp button-wide" href="https://wa.me/573166399910" target="_blank" rel="noreferrer">
+              Abrir WhatsApp
+            </a>
+            <button id="end-session" class="text-button" type="button">Cerrar sesión</button>
+          </div>
+        </aside>
+
+        <div class="portal-content">
+          <div id="status-announcer" class="sr-only" aria-live="polite"></div>
+
+          <section id="view-now" class="app-view is-active" data-view-panel="now"></section>
+          <section id="view-plan" class="app-view" data-view-panel="plan" hidden></section>
+          <section id="view-expect" class="app-view" data-view-panel="expect" hidden></section>
+          <section id="view-library" class="app-view" data-view-panel="library" hidden></section>
+          <section id="view-faq" class="app-view" data-view-panel="faq" hidden></section>
+          <section id="view-help" class="app-view" data-view-panel="help" hidden></section>
+        </div>
+
+        <nav class="mobile-nav" aria-label="Navegación móvil">
+          <button class="nav-item is-active" type="button" data-view="now" aria-current="page">
+            <span aria-hidden="true">⌂</span><span>Ahora</span>
+          </button>
+          <button class="nav-item" type="button" data-view="plan">
+            <span aria-hidden="true">✓</span><span>Plan</span>
+          </button>
+          <button class="nav-item" type="button" data-view="expect">
+            <span aria-hidden="true">○</span><span>Esperar</span>
+          </button>
+          <button class="nav-item" type="button" data-view="library">
+            <span aria-hidden="true">≡</span><span>Info</span>
+          </button>
+          <button class="nav-item" type="button" data-view="faq">
+            <span aria-hidden="true">i</span><span>Preguntas</span>
+          </button>
+          <button class="nav-item" type="button" data-view="help">
+            <span aria-hidden="true">☎</span><span>Contacto</span>
+          </button>
+        </nav>
+      </section>
+
+      <section id="staff-area" class="staff-main" hidden>
+        <section id="staff-login" class="staff-login-shell" aria-labelledby="staff-login-title" hidden>
+          <div>
+            <p class="eyebrow">Uso exclusivo del equipo</p>
+            <h1 id="staff-login-title">Gestión de accesos temporales</h1>
+            <p class="lead">Aquí se crean las invitaciones, se asigna la ruta elegida durante la asesoría y se aprueban los cambios de contenido.</p>
+            <div class="staff-security-note">
+              <strong>En producción</strong>
+              <p>Este ingreso utilizará cuenta institucional, segundo factor y registro de cada acción.</p>
+            </div>
+          </div>
+          <form id="staff-login-form" class="activation-card" novalidate>
+            <div class="lock-icon" aria-hidden="true">●</div>
+            <h2>Ingreso del equipo</h2>
+            <label for="staff-key">Clave de demostración</label>
+            <input id="staff-key" type="password" autocomplete="current-password" placeholder="EQUIPO-DEMO" aria-describedby="staff-key-help staff-key-error" />
+            <p id="staff-key-help" class="field-help">Para este prototipo utiliza EQUIPO-DEMO.</p>
+            <p id="staff-key-error" class="field-error" role="alert"></p>
+            <button class="button button-primary button-wide" type="submit">Ingresar</button>
+          </form>
+        </section>
+
+        <section id="staff-dashboard" class="staff-dashboard" hidden>
+          <header class="staff-dashboard-header">
+            <div>
+              <p class="eyebrow">Panel del equipo</p>
+              <h1>Accesos, edición y aprobación</h1>
+              <p class="lead">La invitación puede activarse hasta por 7 días. Después de activarla, el acceso dura 30 días. Los cambios de contenido se guardan como borrador y solo se publican cuando una persona autorizada los aprueba.</p>
+            </div>
+            <div class="staff-dashboard-actions">
+              <button id="open-content-editor" class="button button-secondary" type="button">Editar contenido</button>
+              <button id="reset-demo" class="button button-secondary" type="button">Restablecer datos ficticios</button>
+              <button id="open-create" class="button button-primary" type="button">Crear acceso</button>
+            </div>
+          </header>
+
+          <section id="content-editor" class="content-editor" hidden aria-labelledby="content-editor-title">
+            <div class="content-editor-topbar">
+              <div>
+                <p class="eyebrow">Gestor institucional de contenido</p>
+                <h2 id="content-editor-title">Editar la plataforma sin modificar código</h2>
+                <p>Los cambios se guardan primero como borrador. Solo aparecen para las usuarias cuando una persona autorizada los publica.</p>
+              </div>
+              <button id="close-content-editor" class="button button-quiet" type="button">Volver a accesos</button>
+            </div>
+            <div class="clinical-editor-warning">
+              <strong>Control clínico recomendado</strong>
+              <span>Los cambios sobre dosis, tiempos, señales de alarma o conducta médica deben ser revisados antes de publicarse.</span>
+            </div>
+            <div class="editor-toolbar">
+              <label>Ruta que deseas editar
+                <select id="editor-route">
+                  <option value="medication">IVE con medicamentos</option>
+                  <option value="aspiration">IVE instrumentada · anestesia local</option>
+                </select>
+              </label>
+              <div id="editor-version" class="editor-version" role="status"></div>
+            </div>
+            <form id="content-editor-form" class="content-editor-form" novalidate></form>
+            <div class="editor-sticky-actions">
+              <span id="editor-save-state">Sin cambios pendientes</span>
+              <div>
+                <button id="preview-content" class="button button-secondary" type="button">Vista previa</button>
+                <button id="restore-content" class="button button-quiet" type="button">Restaurar versión anterior</button>
+                <button id="save-content-draft" class="button button-secondary" type="button">Guardar borrador</button>
+                <button id="publish-content" class="button button-primary" type="button">Publicar / aprobar cambios</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="staff-metrics access-admin-area" aria-label="Resumen de accesos">
+            <article><span id="metric-invited">0</span><p>Pendientes de activación</p></article>
+            <article><span id="metric-active">0</span><p>Accesos activos</p></article>
+            <article><span id="metric-expiring">0</span><p>Vencen en 3 días</p></article>
+            <article><span>30</span><p>Días de acceso</p></article>
+          </section>
+
+          <section id="create-access-panel" class="staff-card create-panel access-admin-area" hidden aria-labelledby="create-access-title">
+            <div class="staff-card-heading">
+              <div><p class="eyebrow">Nueva usuaria</p><h2 id="create-access-title">Crear invitación privada</h2></div>
+              <button id="close-create" class="button button-quiet" type="button">Cerrar</button>
+            </div>
+            <form id="create-access-form" class="staff-form" novalidate>
+              <label>Número de cédula
+                <input id="patient-document" type="text" inputmode="numeric" maxlength="12" placeholder="Solo números" required />
+                <small>En producción se almacenará cifrada; la tabla solo muestra los últimos cuatro dígitos.</small>
+              </label>
+              <label>Correo electrónico
+                <input id="patient-email" type="email" autocomplete="off" placeholder="correo@ejemplo.com" required />
+                <small>El mensaje será discreto y no nombrará el procedimiento.</small>
+              </label>
+              <label>Ruta asignada
+                <select id="patient-route" required>
+                  <option value="medication">IVE con medicamentos</option>
+                  <option value="aspiration">IVE instrumentada · anestesia local</option>
+                </select>
+                <small>La usuaria no podrá cambiar esta selección.</small>
+              </label>
+              <label>Vigencia de la invitación
+                <select id="invite-days" required>
+                  <option value="7" selected>7 días</option>
+                  <option value="3">3 días</option>
+                  <option value="1">1 día</option>
+                </select>
+                <small>Nunca podrá superar una semana.</small>
+              </label>
+              <div class="lifecycle-preview">
+                <strong>Automatización incluida</strong>
+                <span>Si activa: 30 días de acceso.</span>
+                <span>Si no activa: el enlace deja de funcionar al vencer.</span>
+              </div>
+              <p id="create-access-error" class="field-error staff-form-error" role="alert"></p>
+              <div class="staff-form-actions">
+                <button class="button button-primary" type="submit">Crear y preparar correo</button>
+                <button id="cancel-create" class="button button-secondary" type="button">Cancelar</button>
+              </div>
+            </form>
+          </section>
+
+          <section id="email-preview" class="staff-card email-preview access-admin-area" hidden aria-labelledby="email-preview-title"></section>
+
+          <section class="staff-card access-admin-area" aria-labelledby="access-list-title">
+            <div class="staff-card-heading">
+              <div><p class="eyebrow">Control de accesos</p><h2 id="access-list-title">Invitaciones y cuentas</h2></div>
+              <label class="staff-filter">Mostrar
+                <select id="status-filter">
+                  <option value="all">Todos</option>
+                  <option value="invited">Pendientes</option>
+                  <option value="active">Activos</option>
+                  <option value="expired">Vencidos</option>
+                  <option value="revoked">Revocados</option>
+                </select>
+              </label>
+            </div>
+            <div class="staff-table-wrap">
+              <table class="staff-table">
+                <thead><tr><th>Usuaria</th><th>Ruta</th><th>Estado</th><th>Vencimiento</th><th>Acciones</th></tr></thead>
+                <tbody id="access-table-body"></tbody>
+              </table>
+            </div>
+            <p id="access-empty" class="faq-empty" hidden>No hay accesos en este estado.</p>
+          </section>
+
+          <section class="staff-card automation-card access-admin-area">
+            <p class="eyebrow">Ciclo automático</p>
+            <h2>Qué hará el sistema cada día</h2>
+            <div class="automation-flow">
+              <article><b>1</b><strong>Revisar</strong><span>Detecta invitaciones y cuentas vencidas.</span></article>
+              <article><b>2</b><strong>Bloquear</strong><span>Cierra sesiones y evita nuevos ingresos.</span></article>
+              <article><b>3</b><strong>Eliminar</strong><span>Borra correo, cédula y progreso temporal.</span></article>
+              <article><b>4</b><strong>Registrar</strong><span>Conserva solo una constancia administrativa sin datos clínicos.</span></article>
+            </div>
+            <p class="source-note">La historia clínica permanece en el sistema clínico institucional y no forma parte de esta eliminación.</p>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="content-defaults.js?v=5" charset="UTF-8"></script>
+    <script src="app.js?v=13" charset="UTF-8" defer></script>
+    <script src="equipo.js?v=8" charset="UTF-8" defer></script>
+  </body>
+</html>
